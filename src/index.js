@@ -1,0 +1,4 @@
+function extractJson(text){const s=String(text||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');const starts=[s.indexOf('{'),s.indexOf('[')].filter(i=>i>=0);if(!starts.length)return s;const start=Math.min(...starts);const end=Math.max(s.lastIndexOf('}'),s.lastIndexOf(']'));return end>=start?s.slice(start,end+1):s.slice(start);}
+function repairJson(text){let s=extractJson(text);s=s.replace(/,\s*([}\]])/g,'$1').replace(/([{,]\s*)([A-Za-z_$][\w$]*)(\s*:)/g,'$1"$2"$3').replace(/'([^'\\]*(?:\\.[^'\\]*)*)'/g,(m,v)=>JSON.stringify(v.replace(/\\'/g,"'")));return s;}
+function parseJson(text){try{return{ok:true,data:JSON.parse(extractJson(text)),repaired:false};}catch(first){try{return{ok:true,data:JSON.parse(repairJson(text)),repaired:true};}catch(error){return{ok:false,error:error.message};}}}
+module.exports={extractJson,repairJson,parseJson};

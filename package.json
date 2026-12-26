@@ -1,0 +1,23 @@
+{
+  "name": "json-repair-lite",
+  "version": "1.0.0",
+  "description": "Repair common broken JSON from AI replies, logs, and copied config text.",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "example": "node examples/basic.js"
+  },
+  "keywords": [
+    "json",
+    "ai",
+    "llm",
+    "parser",
+    "nodejs"
+  ],
+  "author": "Erfan Ahmed",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
